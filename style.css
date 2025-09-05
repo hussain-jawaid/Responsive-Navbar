@@ -1,0 +1,326 @@
+:root {
+  --bg: #0b0f17;
+  --card: #111827;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --accent: #3b82f6;
+  --accent-2: #60a5fa;
+  --ring: rgba(59, 130, 246, 0.45);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --radius: 16px;
+  --nav-h: 64px;
+  --container: 1100px;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0b1220;
+    --muted: #475569;
+    --accent: #2563eb;
+    --accent-2: #3b82f6;
+    --ring: rgba(37, 99, 235, 0.35);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto,
+    Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--text);
+  background: radial-gradient(
+      1200px 600px at 50% -200px,
+      rgba(59, 130, 246, 0.15),
+      transparent 60%
+    ),
+    var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Utility */
+.container {
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  justify-content: center;
+  padding: 0.6rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  text-decoration: none;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  color: white;
+  box-shadow: 0 6px 14px rgba(59, 130, 246, 0.35);
+}
+.btn:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* NAVBAR */
+.nav-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(17, 24, 39, 0.75);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+@media (prefers-color-scheme: light) {
+  .nav-wrap {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: rgba(0, 0, 0, 0.06);
+  }
+}
+
+nav.nav {
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+}
+.brand .logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  background: conic-gradient(
+    from 180deg at 50% 50%,
+    #60a5fa,
+    #34d399,
+    #f59e0b,
+    #f43f5e,
+    #60a5fa
+  );
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.15), var(--shadow);
+}
+.brand .name {
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  color: var(--text);
+}
+
+/* Desktop menu */
+.menu {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+}
+.menu a,
+.menu summary {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 12px;
+  padding: 0.55rem 0.75rem;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+}
+.menu a:hover,
+.menu summary:hover,
+.menu a:focus-visible,
+.menu summary:focus-visible {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+  outline: none;
+}
+
+/* Dropdown using details/summary for native accessibility */
+details.dropdown {
+  position: relative;
+}
+details.dropdown[open] > summary {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+}
+details.dropdown > summary::-webkit-details-marker {
+  display: none;
+}
+details.dropdown > summary::after {
+  content: "▾";
+  margin-left: 0.35rem;
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  min-width: 220px;
+  background: var(--card);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: var(--shadow);
+}
+.dropdown-menu a {
+  display: block;
+  padding: 0.6rem 0.7rem;
+  border-radius: 10px;
+  color: var(--text);
+}
+.dropdown-menu a:hover,
+.dropdown-menu a:focus-visible {
+  background: rgba(255, 255, 255, 0.06);
+  outline: none;
+}
+
+/* Mobile trigger */
+.hamburger {
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: transparent;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+}
+.hamburger:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+.hamburger .bars {
+  position: relative;
+  width: 20px;
+  height: 2px;
+  background: var(--text);
+  transition: transform 0.25s ease, background 0.2s ease;
+}
+.hamburger .bars::before,
+.hamburger .bars::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: 2px;
+  background: currentColor;
+  transition: transform 0.25s ease, top 0.25s ease, opacity 0.2s ease;
+}
+.hamburger .bars::before {
+  top: -6px;
+}
+.hamburger .bars::after {
+  top: 6px;
+}
+.hamburger[aria-expanded="true"] .bars {
+  background: transparent;
+}
+.hamburger[aria-expanded="true"] .bars::before {
+  transform: translateY(6px) rotate(45deg);
+}
+.hamburger[aria-expanded="true"] .bars::after {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* Mobile panel */
+.mobile-panel {
+  position: fixed;
+  inset: var(--nav-h) 0 auto 0;
+  background: var(--card);
+  transform: translateY(-10px);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+  border-bottom-left-radius: var(--radius);
+  border-bottom-right-radius: var(--radius);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: var(--shadow);
+}
+.mobile-panel.open {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mobile-menu {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+}
+.mobile-menu a,
+.mobile-menu summary {
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+}
+.mobile-menu a:hover,
+.mobile-menu summary:hover,
+.mobile-menu a:focus-visible,
+.mobile-menu summary:focus-visible {
+  background: rgba(255, 255, 255, 0.06);
+  outline: none;
+}
+.mobile-menu details {
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  padding: 4px;
+}
+.mobile-menu details[open] {
+  background: rgba(255, 255, 255, 0.04);
+}
+.mobile-menu .dropdown-menu {
+  position: static;
+  box-shadow: none;
+  background: transparent;
+  border: 0;
+  padding: 4px;
+}
+
+/* CTA group */
+.cta {
+  display: none;
+  align-items: center;
+}
+
+/* Layout breakpoints */
+@media (min-width: 900px) {
+  .menu {
+    display: flex;
+  }
+  .cta {
+    display: flex;
+  }
+  .hamburger {
+    display: none;
+  }
+  .mobile-panel {
+    display: none;
+  }
+}

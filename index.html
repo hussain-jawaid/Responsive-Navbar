@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- NAVIGATION -->
+    <div class="nav-wrap">
+        <div class="container">
+            <nav class="nav" aria-label="Primary">
+                <a class="brand" href="#" aria-label="Homepage">
+                    <span aria-hidden="true" class="logo"></span>
+                    <span class="name">Acme</span>
+                </a>
+
+                <!-- Desktop menu -->
+                <div class="menu" role="menubar">
+                    <a role="menuitem" href="#features">Features</a>
+
+                    <details class="dropdown" role="none">
+                        <summary role="menuitem" aria-haspopup="true">Products</summary>
+                        <div class="dropdown-menu" role="menu" aria-label="Products">
+                            <a role="menuitem" href="#pro">Pro Suite</a>
+                            <a role="menuitem" href="#starter">Starter</a>
+                            <a role="menuitem" href="#enterprise">Enterprise</a>
+                        </div>
+                    </details>
+
+                    <a role="menuitem" href="#pricing">Pricing</a>
+                    <a role="menuitem" href="#blog">Blog</a>
+                </div>
+
+                <!-- Call-to-action (desktop) -->
+                <div class="cta">
+                    <a class="btn" href="#get-started">Get started</a>
+                </div>
+
+                <!-- Mobile: hamburger -->
+                <button class="hamburger" id="navToggle" aria-label="Open menu" aria-controls="mobileNav"
+                    aria-expanded="false">
+                    <span class="bars"></span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- Mobile panel -->
+        <div id="mobileNav" class="mobile-panel" aria-hidden="true">
+            <nav class="mobile-menu container" aria-label="Mobile Primary">
+                <a href="#features">Features</a>
+                <details>
+                    <summary>Products</summary>
+                    <div class="dropdown-menu">
+                        <a href="#pro">Pro Suite</a>
+                        <a href="#starter">Starter</a>
+                        <a href="#enterprise">Enterprise</a>
+                    </div>
+                </details>
+                <a href="#pricing">Pricing</a>
+                <a href="#blog">Blog</a>
+                <a class="btn" href="#get-started">Get started</a>
+            </nav>
+        </div>
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>
